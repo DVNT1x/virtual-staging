@@ -48,7 +48,7 @@ section { padding: 72px 0; }
 .ph-before { background: #ece9e3; }
 .ph-after { background: var(--accent-soft); }
 
-.price-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 720px; }
+.price-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 980px; }
 .price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
 .price-card.featured { border-color: var(--accent); box-shadow: 0 10px 30px rgba(47,74,63,.08); }
 .price { font-family: var(--serif); font-size: 3rem; margin: 0 0 8px; }
