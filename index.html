@@ -138,7 +138,8 @@
         <label class="consent"><input type="checkbox" required> I have the right to use these photos and I'll disclose virtual staging on the MLS.</label>
 
         <button class="btn btn-full" type="submit">Email my order</button>
-        <p class="fine">This opens an email with your order filled in. Attach your photos and send. A PayPal page with your total opens too: pay by card or PayPal. We never see or store your card details.</p>
+        <p id="payNote" class="lead small" aria-live="polite"></p>
+        <p class="fine">This opens an email with your order filled in. Attach your photos and send. Then PayPal opens: click Pay and enter your total, by card or PayPal. We never see or store your card details.</p>
       </form>
     </div>
   </section>
@@ -166,7 +167,7 @@
   // Live price: $15/photo, capped at $99 for 1–8 photos; each extra photo beyond 8 is $15.
   // Orders go by email (David 2026-12-03). The photos follow by email to the same address.
   const ORDER_EMAIL = 'david.marstiller.work@gmail.com';
-  const PAYMENT_LINK = 'https://www.paypal.com/paypalme/davidmarstiller'; // David's PayPal.me (2026-12-03); amount is added below
+  const PAYMENT_LINK = 'https://www.paypal.com/paypalme/davidmarstiller'; // David's PayPal.me (2026-12-03); customer enters the amount
   const input = document.getElementById('photos');
   const count = document.getElementById('count');
   const price = document.getElementById('price');
@@ -185,7 +186,8 @@
       'Photos: ' + n + ' ($' + quote(n) + ')', 'Notes: ' + f.get('notes'), '', 'Photos attached.'].join('\n');
     location.href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent('Staging order - ' + (f.get('project') || f.get('name')))
       + '&body=' + encodeURIComponent(body);
-    setTimeout(() => window.open(PAYMENT_LINK + '/' + quote(n) + 'USD', '_blank'), 800);
+    document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + quote(n) + '</strong>. On the PayPal page, click <strong>Pay</strong> and enter $' + quote(n) + '. <a href="' + PAYMENT_LINK + '" target="_blank" rel="noopener">Open PayPal</a>';
+    setTimeout(() => window.open(PAYMENT_LINK, '_blank'), 800);
   });
 </script>
 </body>
