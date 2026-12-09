@@ -198,7 +198,7 @@
 
         <button class="btn btn-full" type="submit">Email my order</button>
         <p id="payNote" class="lead small" aria-live="polite"></p>
-        <p class="fine">This opens an email with your order filled in. Attach your photos and send. Then PayPal opens: click Pay and enter your total, by card or PayPal. We never see or store your card details.</p>
+        <p class="fine">This opens an email with your order filled in. Attach your photos and send. Then PayPal opens with your item; pay by card or PayPal. We never see or store your card details.</p>
       </form>
     </div>
   </section>
@@ -226,7 +226,27 @@
   // Live price: $10/photo, capped at $69 for 1-8 photos; each extra photo beyond 8 is $10 (same price for everyone, David 2026-12-03).
   // Orders go by email (David 2026-12-03). The photos follow by email to the same address.
   const ORDER_EMAIL = 'david.marstiller.work@gmail.com';
-  const PAYMENT_LINK = 'https://www.paypal.com/paypalme/davidmarstiller'; // David's PayPal.me (2026-12-03); customer enters the amount
+  const PAYMENT_LINK = 'https://www.paypal.com/paypalme/davidmarstiller'; // fallback: customer enters the amount
+  // Named PayPal pay links (created 2026-12-09, A-030). Quantity is set by the customer on the PayPal page.
+  const PAY = {
+    photo:   'https://www.paypal.com/ncp/payment/5LKKZ7LWRUDN8', // $10 each, quantity
+    listing: 'https://www.paypal.com/ncp/payment/DMGNXMFLHNY54', // $69, up to 8
+    kit:     'https://www.paypal.com/ncp/payment/NL6VQXKNH4BAC', // $79
+    bundle:  'https://www.paypal.com/ncp/payment/FYG9UPC9FPCTJ', // $99 staging (up to 8) + kit
+    concept: 'https://www.paypal.com/ncp/payment/D9M5BS5S4G8T8'  // $25 each, quantity
+  };
+  // Which links add up to the quoted total.
+  function payItems(n, kit, c) {
+    const out = [], extra = Math.max(0, n - 8);
+    if (kit && n > 0 && quote(n) + 79 > 99 + extra * 10) { out.push(['Staging + marketing kit bundle', PAY.bundle, 1, 99]); if (extra) out.push(['Extra staged photos', PAY.photo, extra, 10]); }
+    else {
+      if (n >= 7) { out.push(['Listing package (up to 8 photos)', PAY.listing, 1, 69]); if (extra) out.push(['Extra staged photos', PAY.photo, extra, 10]); }
+      else if (n > 0) out.push(['Staged photos', PAY.photo, n, 10]);
+      if (kit) out.push(['Listing marketing kit', PAY.kit, 1, 79]);
+    }
+    if (c > 0) out.push(['Design concept photos', PAY.concept, c, 25]);
+    return out;
+  }
   const input = document.getElementById('photos');
   const count = document.getElementById('count');
   const price = document.getElementById('price');
@@ -253,8 +273,11 @@
       'Photos: ' + n, 'Marketing kit: ' + (kitBox.checked ? 'yes' : 'no'), 'Design concepts: ' + (parseInt(f.get('concepts'),10)||0), 'Total: $' + cur(), 'Notes: ' + f.get('notes'), '', 'Photos attached.'].join('\n');
     location.href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent('Staging order - ' + (f.get('project') || f.get('name')))
       + '&body=' + encodeURIComponent(body);
-    document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + cur() + '</strong>. On the PayPal page, click <strong>Pay</strong> and enter $' + cur() + '. <a href="' + PAYMENT_LINK + '" target="_blank" rel="noopener">Open PayPal</a>';
-    setTimeout(() => window.open(PAYMENT_LINK, '_blank'), 800);
+    const items = payItems(n, kitBox.checked, parseInt(f.get('concepts'), 10) || 0);
+    const rows = items.map(([label, url, q, each]) => '<li><a href="' + url + '" target="_blank" rel="noopener">Pay: ' + label + '</a>' + (q > 1 ? ' (set quantity to <strong>' + q + '</strong>, $' + each + ' each)' : ' ($' + each + ')') + '</li>').join('');
+    document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + cur() + '</strong>. Pay by card or PayPal:<ul>' + rows + '</ul>'
+      + (n === 1 && !kitBox.checked ? 'New customer? Your first photo is free, so skip payment.' : '');
+    if (items.length) setTimeout(() => window.open(items[0][1], '_blank'), 800);
   });
 </script>
 <script>
