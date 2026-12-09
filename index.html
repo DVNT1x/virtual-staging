@@ -102,7 +102,8 @@
           <h3>Listing marketing kit</h3>
           <p class="price">$79</p>
           <ul>
-            <li><strong>$129 with per-listing staging</strong> (save $19)</li>
+            <li><strong>$99 with per-listing staging</strong> (save $49)</li>
+            <li>Already have photos? $79 on its own</li>
             <li>Property website with photo gallery</li>
             <li>Printable flyer with QR code to the site</li>
             <li>MLS remarks draft, with staging disclosure</li>
@@ -180,7 +181,7 @@
         <label>How many photos?
           <input type="number" name="photos" id="photos" min="0" max="60" value="1" required>
         </label>
-        <label class="consent"><input type="checkbox" name="kit" id="kit"> Add the listing marketing kit (+$79, or $129 total with per-listing staging)</label>
+        <label class="consent"><input type="checkbox" name="kit" id="kit"> Add the listing marketing kit (+$79, or $99 total with per-listing staging)</label>
         <label>Design concept photos (optional, $25 each)
           <input type="number" name="concepts" id="concepts" min="0" max="20" value="0">
         </label>
@@ -230,11 +231,11 @@
   const count = document.getElementById('count');
   const price = document.getElementById('price');
   function quote(n) { return n <= 0 ? 0 : (n <= 8 ? Math.min(n * 10, 69) : 69 + (n - 8) * 10); }
-  // Add-ons (David 2026-12-09): marketing kit $79, or $129 bundled with per-listing staging ($69 + $79 - $19); design concept $25/photo.
+  // Add-ons (David 2026-12-09): marketing kit $79 alone, or $99 bundled with per-listing staging ($69 + $79 - $49); design concept $25/photo.
   const kitBox = document.getElementById('kit'), conc = document.getElementById('concepts');
   function total(n, kit, c) {
     let s = quote(n);
-    if (kit) s = n <= 0 ? s + 79 : Math.min(s + 79, 129 + Math.max(0, n - 8) * 10);
+    if (kit) s = n <= 0 ? s + 79 : Math.min(s + 79, 99 + Math.max(0, n - 8) * 10);
     return s + 25 * Math.max(0, c);
   }
   function cur() { return total(Math.max(0, parseInt(input.value, 10) || 0), kitBox.checked, parseInt(conc.value, 10) || 0); }
