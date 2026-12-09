@@ -95,6 +95,32 @@
         </div>
       </div>
       <p class="fine">First photo free. Rush: typically back within 15 minutes; call <a href="tel:+13013667654">301-366-7654</a> to discuss hours and rates. Revisions on request. Pay per job through PayPal, no contract.</p>
+
+      <h3 class="addon-head">Add-ons</h3>
+      <div class="price-grid">
+        <div class="price-card featured">
+          <h3>Listing marketing kit</h3>
+          <p class="price">$79</p>
+          <ul>
+            <li><strong>$129 with per-listing staging</strong> (save $19)</li>
+            <li>Property website with photo gallery</li>
+            <li>Printable flyer with QR code to the site</li>
+            <li>MLS remarks draft, with staging disclosure</li>
+            <li>5 social posts and a "just listed" email</li>
+            <li>Open house sign-in page</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Design concept</h3>
+          <p class="price">$25<small> / photo</small></p>
+          <ul>
+            <li>Shows buyers a dated room updated: counters, cabinets, fixtures</li>
+            <li>Labeled "Design concept – not current condition"</li>
+            <li>Original included; never the main listing photo</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">You review and approve all marketing copy; it's checked against Fair Housing and Bright MLS rules before delivery.</p>
     </div>
   </section>
 
@@ -152,7 +178,11 @@
         </fieldset>
 
         <label>How many photos?
-          <input type="number" name="photos" id="photos" min="1" max="60" value="1" required>
+          <input type="number" name="photos" id="photos" min="0" max="60" value="1" required>
+        </label>
+        <label class="consent"><input type="checkbox" name="kit" id="kit"> Add the listing marketing kit (+$79, or $129 total with per-listing staging)</label>
+        <label>Design concept photos (optional, $25 each)
+          <input type="number" name="concepts" id="concepts" min="0" max="20" value="0">
         </label>
         <p class="tip">Attach the photos (JPG or PNG, highest resolution you have) to the order email, or send them separately to <a href="mailto:david.marstiller.work@gmail.com">david.marstiller.work@gmail.com</a>. Tip: shoot from a corner at chest height with lights on. Wide, level shots stage best.</p>
 
@@ -200,21 +230,29 @@
   const count = document.getElementById('count');
   const price = document.getElementById('price');
   function quote(n) { return n <= 0 ? 0 : (n <= 8 ? Math.min(n * 10, 69) : 69 + (n - 8) * 10); }
+  // Add-ons (David 2026-12-09): marketing kit $79, or $129 bundled with per-listing staging ($69 + $79 - $19); design concept $25/photo.
+  const kitBox = document.getElementById('kit'), conc = document.getElementById('concepts');
+  function total(n, kit, c) {
+    let s = quote(n);
+    if (kit) s = n <= 0 ? s + 79 : Math.min(s + 79, 129 + Math.max(0, n - 8) * 10);
+    return s + 25 * Math.max(0, c);
+  }
+  function cur() { return total(Math.max(0, parseInt(input.value, 10) || 0), kitBox.checked, parseInt(conc.value, 10) || 0); }
   function update() {
     const n = Math.max(0, parseInt(input.value, 10) || 0);
     count.textContent = n + (n === 1 ? ' photo' : ' photos');
-    price.textContent = '$' + quote(n);
+    price.textContent = '$' + cur();
   }
-  input.addEventListener('input', update); update();
+  input.addEventListener('input', update); kitBox.addEventListener('change', update); conc.addEventListener('input', update); update();
   document.getElementById('orderForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(e.target), n = parseInt(f.get('photos'), 10) || 0;
     const body = ['Name: ' + f.get('name'), 'Brokerage: ' + f.get('brokerage'), 'Email: ' + f.get('email'),
       'Mobile: ' + f.get('phone'), 'Project: ' + f.get('project'), 'Style: ' + f.get('style'),
-      'Photos: ' + n + ' ($' + quote(n) + ')', 'Notes: ' + f.get('notes'), '', 'Photos attached.'].join('\n');
+      'Photos: ' + n, 'Marketing kit: ' + (kitBox.checked ? 'yes' : 'no'), 'Design concepts: ' + (parseInt(f.get('concepts'),10)||0), 'Total: $' + cur(), 'Notes: ' + f.get('notes'), '', 'Photos attached.'].join('\n');
     location.href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent('Staging order - ' + (f.get('project') || f.get('name')))
       + '&body=' + encodeURIComponent(body);
-    document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + quote(n) + '</strong>. On the PayPal page, click <strong>Pay</strong> and enter $' + quote(n) + '. <a href="' + PAYMENT_LINK + '" target="_blank" rel="noopener">Open PayPal</a>';
+    document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + cur() + '</strong>. On the PayPal page, click <strong>Pay</strong> and enter $' + cur() + '. <a href="' + PAYMENT_LINK + '" target="_blank" rel="noopener">Open PayPal</a>';
     setTimeout(() => window.open(PAYMENT_LINK, '_blank'), 800);
   });
 </script>
