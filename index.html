@@ -131,6 +131,15 @@
 
         <fieldset>
           <legend>Style</legend>
+          <p class="style-strip-note">Same room, six styles. Tap a photo to pick that style.</p>
+          <div class="style-strip">
+            <button type="button" class="style-tile" data-style="Modern"><img src="img/style-modern.jpg" alt="Sample living room virtually staged in Modern style" loading="lazy" width="800" height="600"><span>Modern</span></button>
+            <button type="button" class="style-tile" data-style="Classic"><img src="img/style-classic.jpg" alt="Sample living room virtually staged in Classic style" loading="lazy" width="800" height="600"><span>Classic</span></button>
+            <button type="button" class="style-tile" data-style="Modern + Classic blend"><img src="img/style-blend.jpg" alt="Sample living room virtually staged in Modern + Classic blend style" loading="lazy" width="800" height="600"><span>Modern + Classic blend</span></button>
+            <button type="button" class="style-tile" data-style="Farmhouse / Country"><img src="img/style-farmhouse.jpg" alt="Sample living room virtually staged in Farmhouse / Country style" loading="lazy" width="800" height="600"><span>Farmhouse / Country</span></button>
+            <button type="button" class="style-tile" data-style="Coastal"><img src="img/style-coastal.jpg" alt="Sample living room virtually staged in Coastal style" loading="lazy" width="800" height="600"><span>Coastal</span></button>
+            <button type="button" class="style-tile" data-style="Rustic / Lodge"><img src="img/style-rustic.jpg" alt="Sample living room virtually staged in Rustic / Lodge style" loading="lazy" width="800" height="600"><span>Rustic / Lodge</span></button>
+          </div>
           <div class="styles">
             <label class="style"><input type="radio" name="style" value="Not sure - you pick" checked><span>Not sure? We'll pick<small>We match the style to the house</small></span></label>
             <label class="style"><input type="radio" name="style" value="Modern"><span>Modern<small>Clean lines, neutral colors, nothing fussy</small></span></label>
@@ -208,6 +217,9 @@
     document.getElementById('payNote').innerHTML = 'Thanks! Your total is <strong>$' + quote(n) + '</strong>. On the PayPal page, click <strong>Pay</strong> and enter $' + quote(n) + '. <a href="' + PAYMENT_LINK + '" target="_blank" rel="noopener">Open PayPal</a>';
     setTimeout(() => window.open(PAYMENT_LINK, '_blank'), 800);
   });
+</script>
+<script>
+document.querySelectorAll('.style-tile').forEach(t=>t.addEventListener('click',()=>{const r=document.querySelector('input[name="style"][value="'+t.dataset.style+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}}));
 </script>
 </body>
 </html>

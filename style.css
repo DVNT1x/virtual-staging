@@ -99,3 +99,11 @@ legend { font-size: .92rem; font-weight: 600; margin-bottom: 8px; }
 .send-box h3 { font-size: 1.3rem; }
 .send-box ul { padding-left: 18px; margin: 0 0 12px; }
 @media (max-width: 560px) { section { padding: 56px 0; } .hero { padding: 64px 0 48px; } form, .send-box { padding: 20px; } .nav { gap: 12px; } .brand span { display: none; } }
+
+.style-strip-note { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+.style-strip { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+@media (max-width: 600px) { .style-strip { grid-template-columns: repeat(2, 1fr); } }
+.style-tile { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: none; cursor: pointer; font: inherit; text-align: center; }
+.style-tile img { display: block; width: 100%; height: auto; }
+.style-tile span { display: block; padding: 6px; font-size: .85rem; font-weight: 500; }
+.style-tile:hover, .style-tile:focus-visible { border-color: var(--accent); }
